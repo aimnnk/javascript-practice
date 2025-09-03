@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  .gaming-btn{
+    background-color: rgb(230, 230, 230);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .is-toggled{
+    background-color: black;
+    color: white;
+  }
+</style>
+<body>
+  <button class="js-btn gaming-btn" onclick="
+      const button = document.querySelector('.js-btn');
+      if (!button.classList.contains('is-toggled')){
+        button.classList.add('is-toggled');
+      }
+      else {
+        button.classList.remove('is-toggled');
+      }
+    ">
+    Gaming
+  </button>
+
+  <script>
+    function clickButton(){
+      const buttonElement = document.querySelector('.js-btn');
+
+      if(buttonElement.innerHTML === 'Gaming'){
+
+      }
+    }
+  </script>
+</body>
+</html>

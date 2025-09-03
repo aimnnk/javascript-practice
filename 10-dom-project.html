@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Projects</title>
+  <style>
+    body{
+      font-family: Arial;
+    }
+
+    .subscribe-button{
+      background-color: black;
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-bottom: 35px;
+    }
+
+    .is-subscibe{
+      background-color: rgb(240, 240, 240);
+      color: black;
+    }
+
+    .cost-input{
+      padding: 12px 15px;
+      font-size: 15px;
+    }
+
+    .calculate-button{
+      background-color: green;
+      color: white;
+      border: none;
+      padding: 12px 15px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <p>
+    YouTube Subscribe Button
+  </p>
+  <button onclick="
+    subscibe();  
+    "class="js-subscribe-button subscribe-button">
+    Subscibe
+  </button>
+
+  <p>
+    Amazon Shipping Calculator
+  </p>
+
+  <p>
+    Orders under $40 = +$10 shipping.
+  </p>
+
+  <p>
+    Orders over $40 = FREE shipping.
+  </p>
+
+  <input 
+    class="js-cost cost-input" 
+    type="text" 
+    placeholder="Cost of order" 
+    onkeydown="handleCostKeydown(event)">
+
+  <button class="calculate-button" onclick="
+    calculateTotal();
+    ">
+    Calculate
+  </button>
+
+  <p class="js-total-cost">
+
+  </p>
+
+
+  <script>
+
+    function handleCostKeydown (event){
+      if(event.key === 'Enter') {
+        calculateTotal();
+      }
+    }
+
+    function calculateTotal(){
+      const inputtElement = document.querySelector('.js-cost');
+
+      // DOM always in string, need to change string to number first
+      let cost = Number(inputtElement.value);
+
+      if(cost < 40){
+        cost = cost + 10;
+      }
+
+      document.querySelector('.js-total-cost')
+        .innerHTML = `$${cost}`;
+    }
+
+
+    function subscibe(){
+      const buttonElement = document.querySelector('.js-subscribe-button');
+
+      if (buttonElement.innerText === 'Subscibe'){
+        buttonElement.innerHTML = 'Subscibed';
+        
+        // add new class
+        buttonElement.classList.add('is-subscibe');
+      }
+      else{
+        buttonElement.innerHTML = 'Subscibe';
+
+        // remove specific class
+        buttonElement.classList.remove('is-subscibe');
+      }
+    }
+  </script>
+</body>
+</html>

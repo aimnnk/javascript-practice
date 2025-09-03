@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background-color: rgb(0, 0, 0);
+    }
+
+    .calculation {
+      color: white;
+      font-size: 45px;
+      margin-top: 15px;
+      margin-bottom: 5px;
+    }
+
+    .calculator-button{
+      height: 60px;
+      width: 60px;
+      border: none;
+      border-radius: 60px;
+      font-size: 26px;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+
+    .gray-button {
+      background-color: rgb(51, 51, 51);
+      color: white;
+    }
+
+    .orange-button {
+      background-color: rgb(254, 160, 10);
+      color: white;
+    }
+
+    .clear-button{
+      font-size: 17px;
+    }
+  </style>
+</head>
+<body>
+  <p class="js-calculation"></p>
+  <p>
+    <button class="calculator-button gray-button" onclick="
+      updateCalculator('1')">
+    1
+    </button>
+
+    <button class="calculator-button gray-button" onclick="
+      updateCalculator('2')">
+      2
+    </button>
+
+    <button class="calculator-button gray-button" onclick="
+      updateCalculator('3')">
+      3
+    </button>
+
+    <button class="calculator-button orange-button" onclick="
+      updateCalculator('+')">
+      +
+    </button>
+  </p>
+
+  <p>
+    <button class="calculator-button gray-button" onclick="
+    updateCalculator('4')">
+    4
+    </button>
+
+    <button class="calculator-button gray-button" onclick="
+      updateCalculator('5')">
+      5
+    </button>
+
+    <button class="calculator-button gray-button" onclick="
+      updateCalculator('6')">
+      6
+    </button>
+
+    <button class="calculator-button orange-button" onclick="
+      updateCalculator('-')">
+      -
+    </button>
+  </p>
+
+  <p>
+    <button class="calculator-button gray-button" onclick="
+    updateCalculator('7')">
+    7
+    </button>
+
+    <button class="calculator-button gray-button" onclick="
+      updateCalculator('8')">
+      8
+    </button>
+
+    <button class="calculator-button gray-button" onclick="
+      updateCalculator('9')">
+      9
+    </button>
+
+    <button class="calculator-button orange-button" onclick="
+      updateCalculator('*')">
+      *
+    </button>
+  </p>
+
+  <p>
+    <button class="calculator-button gray-button" onclick="
+    updateCalculator('0')">
+    0
+    </button>
+
+    <button class="calculator-button gray-button" onclick="
+      updateCalculator('.')">
+      .
+    </button>
+
+    <button class="calculator-button gray-button" onclick="
+      calculation = eval(calculation);
+      displayCalculatio();
+      localStorage.setItem('calculation', calculation);">
+      =
+    </button>
+
+    <button class="calculator-button orange-button" onclick="
+      updateCalculator('/')">
+      /
+    </button>
+  </p>
+
+  <p>
+    <button class="calculator-button gray-button clear-button" onclick="
+      calculation = '';
+
+      displayCalculatio();
+      
+      localStorage.setItem('calculation', calculation);">
+      clear
+    </button>
+  </p>
+  
+
+  <script>
+    let calculation = localStorage.getItem('calculation') || '';
+
+    displayCalculatio();
+
+    function updateCalculator(value){
+      calculation += value;
+      displayCalculatio();
+
+      localStorage.setItem('calculation', calculation);
+      
+    }
+
+    // Optional: can also create a function in order
+    // to reuse this code.
+    /*
+    function saveCalculation(){
+      localStorage.setItem('calculation', calculation);
+    }
+      */
+
+    function displayCalculatio(){
+      document.querySelector('.js-calculation')
+        .innerHTML = calculation;
+    }
+  </script>
+</body>
+</html>
